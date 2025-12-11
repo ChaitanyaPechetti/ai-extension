@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+node_modules/
+dist/
+*.log
+.env
+.venv/
+venv/
+test/
+*.egg-info/
+.vscode/
+*.vsix
+ai-extension/

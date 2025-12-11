@@ -1,0 +1,56 @@
+{
+  "name": "ollama-chat-vscode",
+  "displayName": "Ollama Chat (Local)",
+  "description": "Chat with your local Flask/FastAPI -> Ollama service, with streaming support.",
+  "version": "0.0.1",
+  "publisher": "localdev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ollama-chat.openChat",
+        "title": "Ollama Chat: Open Panel"
+      },
+      {
+        "command": "ollama-chat.summarizeSelection",
+        "title": "Ollama Chat: Summarize Selection (5 bullets)"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Ollama Chat",
+      "properties": {
+        "ollamaChat.apiBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:5000",
+          "description": "Base URL for the Flask/FastAPI chat endpoint."
+        },
+        "ollamaChat.model": {
+          "type": "string",
+          "default": "tinyllama",
+          "description": "Default model name sent to the API."
+        },
+        "ollamaChat.defaultStream": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, stream responses by default."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --platform=node --external:vscode --format=cjs",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3"
+  }
+}
+
